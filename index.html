@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>图片压缩</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><h1>图片压缩</h1></header>
+  <main class="workspace">
+    <section class="viewer" id="drop" aria-label="图片预览和拖放区域">
+      <div class="stage">
+        <div class="empty" id="empty">
+          <h2>拖拽图片到这里</h2>
+          <p>添加后自动压缩，拖动分割线查看前后效果。</p>
+          <button id="choose" type="button" class="primary">选择图片</button>
+          <small>支持 JPEG、PNG、WebP、AVIF 等常见格式</small>
+        </div>
+        <div id="comparison" class="comparison" hidden>
+          <img id="original-view" alt="原图">
+          <img id="output-view" alt="压缩后的图片" hidden>
+          <span id="original-label" class="side left" aria-hidden="true">原图</span>
+          <span id="output-label" class="side right" aria-hidden="true" hidden>压缩后</span>
+          <div class="divider" aria-hidden="true"><span>↔</span></div>
+          <input id="split" type="range" min="0" max="100" value="50" aria-label="原图和压缩图的分割位置" hidden>
+        </div>
+      </div>
+      <div class="queue">
+        <div class="queue-head">
+          <p id="status" role="status">可一次添加多张图片。</p>
+          <button id="clear" type="button" hidden>清空</button>
+        </div>
+        <ul id="images" aria-label="图片列表"></ul>
+      </div>
+      <input id="picker" type="file" accept="image/*,.avif,.ico,.svg" multiple hidden>
+    </section>
+    <aside class="panel" aria-label="压缩设置和下载">
+      <dl class="stats">
+        <div><dt>原始大小</dt><dd id="original-size">—</dd></div>
+        <div class="accent-stat"><dt>压缩后</dt><dd id="output-size">—</dd></div>
+        <div><dt id="delta-label">节省</dt><dd id="delta">—</dd></div>
+      </dl>
+      <form id="settings" novalidate>
+        <div class="card">
+          <div class="label-row"><label for="quality">压缩质量</label><output id="quality-value" for="quality">80%</output></div>
+          <input id="quality" type="range" min="1" max="100" value="80">
+          <small id="quality-note" hidden>PNG 采用无损编码。</small>
+        </div>
+        <div class="card">
+          <div class="label-row"><label for="width">最大宽度</label><span class="number"><input id="width" type="number" min="1" step="1" max="32767" placeholder="不限"><span>像素</span></span></div>
+          <input id="width-slider" type="range" min="0" max="4096" value="0" aria-label="调整最大宽度，滑到最左侧表示不限">
+          <div class="label-row height-row"><label for="height">最大高度</label><span class="number"><input id="height" type="number" min="1" step="1" max="32767" placeholder="不限"><span>像素</span></span></div>
+        </div>
+        <fieldset class="card">
+          <legend>输出格式</legend>
+          <div class="formats">
+            <button type="button" data-format="image/jpeg" aria-pressed="false">JPEG</button>
+            <button type="button" data-format="image/webp" aria-pressed="true">WebP</button>
+            <button type="button" data-format="image/png" aria-pressed="false">PNG</button>
+          </div>
+          <select id="format" aria-label="输出格式" hidden><option value="image/jpeg">JPEG</option><option value="image/webp" selected>WebP</option><option value="image/png">PNG</option></select>
+        </fieldset>
+      </form>
+      <div class="downloads">
+        <button id="download-current" type="button" class="primary" disabled>下载压缩图</button>
+        <button id="add-more" type="button" hidden>添加图片</button>
+        <button id="zip" type="button" hidden>打包下载</button>
+      </div>
+    </aside>
+  </main>
+  <template id="image-row">
+    <li class="image-row">
+      <img class="original" alt="" hidden>
+      <button type="button" class="filename"></button>
+      <p class="result"></p>
+      <button type="button" class="remove">移除</button>
+    </li>
+  </template>
+</body>
+</html>
