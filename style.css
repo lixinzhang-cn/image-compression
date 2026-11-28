@@ -43,7 +43,7 @@ small { color: var(--muted); font-size: .8125rem; }
 #split { position: absolute; inset: 0; z-index: 2; appearance: none; width: 100%; height: 100%; margin: 0; background: transparent; opacity: 0; cursor: ew-resize; touch-action: none; }
 #split::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
 #split::-moz-range-thumb { width: 1px; height: 1px; border: 0; }
-.comparison:focus-within { outline: 2px solid var(--accent); outline-offset: -3px; }
+.comparison:has(#split:focus-visible) .divider span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .queue { border-top: 1px solid var(--line); padding: 7px 12px; }
 .queue-head, .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #status { color: var(--muted); font-size: .8125rem; }
