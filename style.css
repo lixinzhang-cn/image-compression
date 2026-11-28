@@ -18,13 +18,15 @@ h1 { font-size: 1.25rem; font-weight: 720; }
 small { color: var(--muted); font-size: .8125rem; }
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(310px, 29vw, 375px);
+  --panel-width: clamp(310px, 29vw, 375px);
+  --column-gap: 22px;
+  grid-template-columns: minmax(0, calc((100% - var(--panel-width) - var(--column-gap)) * .75)) var(--panel-width);
   align-items: stretch;
-  gap: 22px;
+  gap: var(--column-gap);
   height: calc(100dvh - 80px);
   min-height: 480px;
 }
-.viewer { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.viewer { height: 75%; align-self: start; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
 .stage { position: relative; flex: 1; min-height: 0; background: #eef2ff; display: grid; place-items: center; }
 .is-over { border-color: var(--accent); }
 .empty { text-align: center; display: grid; justify-items: center; gap: 11px; padding: 16px; }
@@ -45,6 +47,7 @@ small { color: var(--muted); font-size: .8125rem; }
 #split::-moz-range-thumb { width: 1px; height: 1px; border: 0; }
 .comparison:has(#split:focus-visible) .divider span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .queue { border-top: 1px solid var(--line); padding: 7px 12px; }
+.queue:has(#status:empty):not(:has(.image-row)) { display: none; }
 .queue-head, .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #status { color: var(--muted); font-size: .8125rem; }
 #images { display: grid; gap: 4px; margin: 0; padding: 0; max-height: 100px; overflow: auto; list-style: none; }
@@ -87,6 +90,7 @@ button[aria-pressed=true] { color: #244be2; border-color: #97a9f2; background: #
   body { padding: 0 12px 10px; }
   .top { height: 45px; }
   .workspace { grid-template-columns: 1fr; grid-template-rows: minmax(185px, 1fr) auto; gap: 8px; height: calc(100dvh - 55px); min-height: 540px; }
+  .viewer { width: 75%; }
   .panel { gap: 6px; overflow: visible; }
   .stats div { padding: 5px 3px; }
   #settings { grid-template-columns: .9fr 1.1fr; gap: 6px; }

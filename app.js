@@ -73,7 +73,7 @@ function update(message) {
   renderPreview();
   status.textContent = message ?? (entries.length
     ? entries.length + ' 张图片 · 已压缩 ' + outputs + ' 张'
-    : '可一次添加多张图片。');
+    : '');
 }
 
 function clearOutput(entry) {
